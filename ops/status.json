@@ -1,68 +1,68 @@
 {
-  "generatedAt": "2026-12-12T02:56:13.884Z",
+  "generatedAt": "2026-12-12T17:29:49.765Z",
   "results": [
     {
       "id": "directive",
       "ok": true,
       "status": 200,
-      "ms": 2323,
-      "checkedAt": "2026-12-12T02:56:02.590Z"
+      "ms": 2328,
+      "checkedAt": "2026-12-12T17:29:37.663Z"
     },
     {
       "id": "company-card",
       "ok": true,
       "status": 200,
-      "ms": 188,
-      "checkedAt": "2026-12-12T02:56:02.778Z"
+      "ms": 286,
+      "checkedAt": "2026-12-12T17:29:37.949Z"
     },
     {
       "id": "mou",
       "ok": true,
       "status": 200,
-      "ms": 2665,
-      "checkedAt": "2026-12-12T02:56:05.443Z"
+      "ms": 2652,
+      "checkedAt": "2026-12-12T17:29:40.601Z"
     },
     {
       "id": "jobs-2026",
       "ok": true,
       "status": 200,
-      "ms": 2205,
-      "checkedAt": "2026-12-12T02:56:07.648Z"
+      "ms": 2228,
+      "checkedAt": "2026-12-12T17:29:42.829Z"
     },
     {
       "id": "education",
       "ok": true,
       "status": 200,
-      "ms": 2349,
-      "checkedAt": "2026-12-12T02:56:09.997Z"
+      "ms": 2451,
+      "checkedAt": "2026-12-12T17:29:45.280Z"
     },
     {
       "id": "wiki",
       "ok": true,
       "status": 200,
-      "ms": 58,
-      "checkedAt": "2026-12-12T02:56:10.055Z"
+      "ms": 165,
+      "checkedAt": "2026-12-12T17:29:45.445Z"
     },
     {
       "id": "rules",
       "ok": true,
       "status": 404,
-      "ms": 56,
-      "checkedAt": "2026-12-12T02:56:10.111Z"
+      "ms": 120,
+      "checkedAt": "2026-12-12T17:29:45.565Z"
     },
     {
       "id": "notices",
       "ok": true,
       "status": 200,
-      "ms": 2417,
-      "checkedAt": "2026-12-12T02:56:12.528Z"
+      "ms": 2857,
+      "checkedAt": "2026-12-12T17:29:48.422Z"
     },
     {
       "id": "dept-company",
       "ok": true,
       "status": 200,
-      "ms": 1356,
-      "checkedAt": "2026-12-12T02:56:13.884Z"
+      "ms": 1343,
+      "checkedAt": "2026-12-12T17:29:49.765Z"
     }
   ]
 }
