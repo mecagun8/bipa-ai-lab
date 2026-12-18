@@ -2367,6 +2367,31 @@ section#knowledge-roadmap{padding-top:34px;padding-bottom:34px}
 #knowledge-roadmap .kr-env b{flex:none;font-size:11.5px;color:#fff;background:var(--navy);border-radius:5px;padding:1px 7px}
 #knowledge-roadmap .kr-step1 .kr-env{margin:10px 0 0;background:#fff;border-color:#bfe0cc}
 #knowledge-roadmap .kr-step1 .kr-env b{background:var(--green)}
+/* 05 카드 뒤집기: 앞면=업무, 뒷면=필요 환경 (Motion Prompt #021 Flip) */
+#knowledge-roadmap .flip{perspective:1600px;cursor:pointer;outline:none;border-radius:18px}
+#knowledge-roadmap .flip:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+#knowledge-roadmap .flip-inner{display:grid;height:100%;transition:transform .7s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d}
+#knowledge-roadmap .flip.on .flip-inner{transform:rotateY(180deg)}
+#knowledge-roadmap .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;margin:0}
+#knowledge-roadmap .face.back{transform:rotateY(180deg);display:flex;flex-direction:column;gap:8px}
+#knowledge-roadmap .flip-1{display:flex} #knowledge-roadmap .flip-1 .flip-inner{width:100%}
+#knowledge-roadmap .flip-hint{align-self:flex-end;margin-top:10px;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--navy);background:#fff;border:1px dashed #b9c9df;border-radius:20px;padding:4px 11px;transition:background .2s,border-color .2s}
+#knowledge-roadmap .kr-step1.front{display:flex;flex-direction:column}
+#knowledge-roadmap .kr-phase.front{display:flex;flex-direction:column}
+#knowledge-roadmap .kr-phase.front .flip-hint{margin-top:8px}
+#knowledge-roadmap .flip:hover .front .flip-hint{border-style:solid;border-color:var(--navy);background:var(--blue-pale)}
+#knowledge-roadmap .back-hint{margin-top:auto;padding-top:3px}
+#knowledge-roadmap .face.back{gap:6px}
+#knowledge-roadmap .face.back h3{margin:2px 0 4px}
+#knowledge-roadmap .env-list{list-style:none;display:flex;flex-direction:column;margin:0;padding:0;border-top:1px solid var(--line)}
+#knowledge-roadmap .env-list li{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:13px;line-height:1.5;padding:7px 2px;border-bottom:1px solid var(--line)}
+#knowledge-roadmap .env-list b{color:var(--navy);font-size:12.5px}
+#knowledge-roadmap .kr-step1.back .env-list li{grid-template-columns:130px 1fr;font-size:14px;padding:10px 2px} #knowledge-roadmap .kr-step1.back .env-list b{color:var(--green)}
+#knowledge-roadmap .kr-c.back .env-list b{color:var(--purple)}
+#knowledge-roadmap .env-list a{color:var(--blue);font-weight:700}
+#knowledge-roadmap .kr-next>.flip{display:flex} #knowledge-roadmap .kr-next>.flip .flip-inner{width:100%}
+@media(max-width:600px){#knowledge-roadmap .env-list li{grid-template-columns:1fr;gap:2px}}
+@media(prefers-reduced-motion:reduce){#knowledge-roadmap .flip-inner{transition:none}}
 </style></head>
 <body>
 <script>
@@ -3168,7 +3193,9 @@ section#knowledge-roadmap{padding-top:34px;padding-bottom:34px}
 <div class="reveal"><span class="eyebrow"><span class="num">05</span> Start Here · Knowledge First</span>
 <h2 class="sec-title">AI 활용 내부 지식망 구축부터 시작</h2></div>
 <div class="kr-map">
-<div class="kr-step1 reveal">
+<div class="flip flip-1 reveal" tabindex="0" role="button" aria-pressed="false" aria-label="STEP 1 카드 뒤집어 필요 환경 보기">
+<div class="flip-inner">
+<div class="kr-step1 face front">
 <div class="kr-s1-head">
 <span class="kr-start-pill">여기서 시작</span>
 <div><span class="kr-no">STEP 1 · 지금 시작 · A 환경</span><h3>LLM Wiki로 열람·관리</h3></div>
@@ -3181,13 +3208,21 @@ section#knowledge-roadmap{padding-top:34px;padding-bottom:34px}
 <div class="kr-use"><span class="kr-tag">03 · 업무 인수인계</span><h4>절차와 노하우 공유</h4><p>업무 매뉴얼, 자주 묻는 질문, 담당자 검토사항을 위키로 정리해 업무 공백을 줄입니다.</p><small>직원이 직접 수정·버전관리</small></div>
 <div class="kr-use"><span class="kr-tag">04 · 성과자료</span><h4>실적과 근거자료 한곳에서 보기</h4><p>성과지표의 정의와 원본 표·보고서 링크를 정리하고, 수치는 검증된 원본에서 확인합니다.</p><small>AI가 계산한 수치로 원본을 대체하지 않음</small></div>
 </div>
-<p class="kr-env"><b>필요 환경</b>일반 업무용 PC·내부 웹서버 · GPU 불필요 · RAM 16GB 이상</p>
+<span class="flip-hint" aria-hidden="true">필요 환경 보기 ↻</span>
+</div>
+<div class="kr-step1 face back" aria-hidden="true">
+<span class="kr-no">STEP 1 · 필요 환경 · A 환경</span>
+<h3>일반 업무용 PC·내부 웹서버</h3>
+<ul class="env-list"><li><b>그래픽 메모리(GPU)</b>불필요 · 내장 그래픽도 가능</li><li><b>일반 메모리(RAM)</b>16GB 이상</li><li><b>장비 구매</b>추가 구매 없이 지금 있는 PC·서버로 시작</li></ul>
+<span class="flip-hint back-hint" aria-hidden="true">↺ 앞면으로</span>
+</div>
+</div>
 </div>
 <div class="kr-link reveal" aria-hidden="true"><span>같은<br/>지식기반으로<br/>확장</span><i>→</i></div>
 <div class="kr-next">
-<div class="kr-phase kr-b reveal"><span class="kr-no">STEP 2 · 다음 확장 · B 환경</span><h3>온프레미스 AI로 업무 보조</h3><p>위키의 허용된 자료를 AI가 활용해 초안 작성(L1), 내부 자료 조회(L2), 비교·분석·제안(L3)을 지원합니다.</p><p class="kr-env"><b>필요 환경</b>고사양 PC 1대부터 · GPU 32GB · RAM 64GB 이상 (03 장비 기준)</p><strong>AI 검색 연결·자료별 접근권한·정확성 검증 필요</strong></div>
+<div class="flip flip-kr-b reveal" tabindex="0" role="button" aria-pressed="false" aria-label="STEP 2 카드 뒤집어 필요 환경 보기"><div class="flip-inner"><div class="kr-phase kr-b face front"><span class="kr-no">STEP 2 · 다음 확장 · B 환경</span><h3>온프레미스 AI로 업무 보조</h3><p>위키의 허용된 자료를 AI가 활용해 초안 작성(L1), 내부 자료 조회(L2), 비교·분석·제안(L3)을 지원합니다.</p><strong>AI 검색 연결·자료별 접근권한·정확성 검증 필요</strong><span class="flip-hint" aria-hidden="true">필요 환경 보기 ↻</span></div><div class="kr-phase kr-b face back" aria-hidden="true"><span class="kr-no">STEP 2 · 필요 환경 · B 환경</span><h3>고사양 PC 1대부터</h3><ul class="env-list"><li><b>시범</b>고사양 PC · GPU 32GB · RAM 64GB 이상</li><li><b>팀 확대</b>워크스테이션 · GPU 64GB · RAM 128GB 이상</li><li><b>사용</b><span>기관에 1대, 직원은 브라우저로 함께 사용 · <a href="#solution">03 장비 기준</a></span></li></ul><span class="flip-hint back-hint" aria-hidden="true">↺ 앞면으로</span></div></div></div>
 <div class="kr-down reveal" aria-hidden="true">↓</div>
-<div class="kr-phase kr-c reveal"><span class="kr-no">STEP 3 · AI Agent 구축 · C 외부 연계</span><h3>AI로 업무 자동화</h3><p>LLM Wiki의 업무 지식과 승인된 외부 서비스를 연결해 정보 확인, 문서 작성, 안내 발송 같은 반복 업무를 AI가 수행합니다. 외부 연계는 공개·허용 자료에 한정하고, 실제 처리는 승인된 권한 범위에서 실행합니다.</p><p class="kr-env"><b>필요 환경</b>내부망과 분리된 외부망 PC 또는 승인된 클라우드 · 내부 GPU 불필요</p><strong>담당자 승인·이력 기록·중지·복구 수단 필요</strong></div>
+<div class="flip flip-kr-c reveal" tabindex="0" role="button" aria-pressed="false" aria-label="STEP 3 카드 뒤집어 필요 환경 보기"><div class="flip-inner"><div class="kr-phase kr-c face front"><span class="kr-no">STEP 3 · AI Agent 구축 · C 외부 연계</span><h3>AI로 업무 자동화</h3><p>LLM Wiki의 업무 지식과 승인된 외부 서비스를 연결해 정보 확인, 문서 작성, 안내 발송 같은 반복 업무를 AI가 수행합니다. 외부 연계는 공개·허용 자료에 한정하고, 실제 처리는 승인된 권한 범위에서 실행합니다.</p><strong>담당자 승인·이력 기록·중지·복구 수단 필요</strong><span class="flip-hint" aria-hidden="true">필요 환경 보기 ↻</span></div><div class="kr-phase kr-c face back" aria-hidden="true"><span class="kr-no">STEP 3 · 필요 환경 · C 외부 연계</span><h3>외부망 PC 또는 승인된 클라우드</h3><ul class="env-list"><li><b>위치</b>내부망과 분리된 외부(인터넷) 구간</li><li><b>장비</b>내부 GPU 장비 불필요</li><li><b>자료</b>공개·허용 자료만, 망 간 이동은 승인 절차</li></ul><span class="flip-hint back-hint" aria-hidden="true">↺ 앞면으로</span></div></div></div>
 <p class="kr-next-note reveal">운영환경과 AI 위임권한은 업무별로 따로 정합니다.</p>
 </div>
 </div>
@@ -3660,6 +3695,15 @@ section#knowledge-roadmap{padding-top:34px;padding-bottom:34px}
     });
   }).catch(function(){});
 })();
+</script>
+<script>
+/* 05 카드 뒤집기 */
+(function(){document.querySelectorAll('#knowledge-roadmap .flip').forEach(function(f){
+  var fr=f.querySelector('.face.front'), bk=f.querySelector('.face.back');
+  function t(){var on=f.classList.toggle('on');f.setAttribute('aria-pressed',on?'true':'false');if(fr)fr.setAttribute('aria-hidden',on?'true':'false');if(bk)bk.setAttribute('aria-hidden',on?'false':'true');}
+  f.addEventListener('click',function(e){if(e.target.closest('a'))return;t();});
+  f.addEventListener('keydown',function(e){if(e.target!==f)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();t();}});
+});})();
 </script>
 </body>
 </html>
