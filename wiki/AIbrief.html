@@ -66,12 +66,7 @@
   .ex-q { font-size:18px; font-weight:700; color:var(--navy) }
   .tier { width:100%; border-collapse:collapse; font-size:15px }
   .tier th, .tier td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left } .tier tr:last-child th, .tier tr:last-child td { border-bottom:0 }
-  .tier th { color:var(--navy); width:20% } .tier td:nth-child(3), .tier td:nth-child(4) { font-weight:700; color:var(--blue) }
-  .tier tr.th td { font-size:12.5px; font-weight:700; color:var(--gray); padding-top:2px }
-  .note.warn-t { color:var(--red); font-weight:700 }
-  .env { font-size:13.5px; line-height:1.55; background:var(--blue-pale); border:1px dashed #c9d6e8; border-radius:9px; padding:8px 11px; margin-top:auto }
-  .env b { display:inline-block; font-size:12px; color:#fff; background:var(--navy); border-radius:5px; padding:0 7px; margin-right:6px }
-  .col-a .env b { background:var(--green) } .env + .need { margin-top:0 }
+  .tier th { color:var(--navy); width:28% } .tier td:last-child { font-weight:700; color:var(--blue) }
   @media(max-width:1000px){ .flow{ grid-template-columns:1fr } .arr{ transform:rotate(90deg); justify-self:center } }
 
   /* 권한 기준 (가이드 04-3 카드 형식 + 계단 배치) */
@@ -212,14 +207,12 @@
         <p class="note">관련 보고서를 찾아 정리하고 참고 문서를 함께 제시. 최종 확인은 담당자.</p>
       </div>
       <div class="card">
-        <h3 class="ch">소요 장비 <small>AI 전용 장비 1대 · 메모리 기준</small></h3>
+        <h3 class="ch">소요 장비 <small>서버 1대 · 그래픽카드(GPU) 메모리 합계</small></h3>
         <table class="tier">
-          <tr class="th"><th></th><td>이용 인원</td><td>그래픽 메모리(GPU)</td><td>일반 메모리(RAM)</td></tr>
-          <tr><th>시범</th><td>1~2명</td><td>32GB 이상</td><td>64GB 이상</td></tr>
-          <tr><th>팀 단위</th><td>5~10명</td><td>64GB 이상</td><td>128GB 이상</td></tr>
-          <tr><th>부서 상시</th><td>부서 전체</td><td>64~128GB 이상</td><td>256GB 이상</td></tr>
+          <tr><th>시범</th><td>1~2명</td><td>최소 32GB</td></tr>
+          <tr><th>팀 단위</th><td>5~10명</td><td>최소 64GB</td></tr>
+          <tr><th>부서 상시</th><td>부서 전체</td><td>64~128GB 이상 (초기 불필요)</td></tr>
         </table>
-        <p class="note warn-t">일반 업무용 PC(내장 그래픽)로는 운영 불가. 부서 상시 단계는 초기에 불필요</p>
       </div>
     </div>
   </div>
@@ -251,16 +244,16 @@
         <div class="tri-body">
           <p>문서 검색, 규정 확인, 사업 이력 열람, 인수인계를 직원이 직접 수행</p>
           <ul class="tasks"><li><b>규정·지침</b> 필요한 규정 검색·원문 확인</li><li><b>사업 이력</b> 계획서·결과보고서 재활용</li><li><b>인수인계</b> 매뉴얼·FAQ 정리</li><li><b>성과자료</b> 지표 정의와 원본 자료 연결</li></ul>
-          <p class="env"><b>필요 환경</b>일반 업무용 PC·내부 웹서버 · GPU 불필요 · RAM 16GB 이상</p><p class="need">AI 모델 없이도 운영 가능</p>
+          <p class="need">AI 모델 없이도 운영 가능</p>
         </div>
       </div>
       <div class="tri col-b">
         <div class="tri-head">2단계 · 내부 AI 연계</div>
-        <div class="tri-body"><p>지식망의 허용 자료를 활용해 초안 작성(L1), 자료 조회(L2), 비교·분석(L3) 지원</p><p class="env"><b>필요 환경</b>AI 전용 장비 · GPU 32GB · RAM 64GB 이상부터</p><p class="need">자료별 접근권한·정확성 검증 체계 필요</p></div>
+        <div class="tri-body"><p>지식망의 허용 자료를 활용해 초안 작성(L1), 자료 조회(L2), 비교·분석(L3) 지원</p><p class="need">자료별 접근권한·정확성 검증 체계 필요</p></div>
       </div>
       <div class="tri col-c">
         <div class="tri-head">3단계 · 외부 서비스 연계</div>
-        <div class="tri-body"><p>승인된 외부 서비스와 연결해 정보 확인, 문서 작성, 안내 발송 등 반복 업무 처리</p><p class="env"><b>필요 환경</b>내부망과 분리된 외부망 PC 또는 승인된 클라우드 · 내부 GPU 불필요</p><p class="need">담당자 승인·이력 기록·중지 수단 필요</p></div>
+        <div class="tri-body"><p>승인된 외부 서비스와 연결해 정보 확인, 문서 작성, 안내 발송 등 반복 업무 처리</p><p class="need">담당자 승인·이력 기록·중지 수단 필요</p></div>
       </div>
     </div>
   </div>
@@ -284,7 +277,7 @@
         <h3 class="ch">검토 요청 사항</h3>
         <ol class="gae num">
           <li><b>내부 지식망 시범 착수</b> — 정리된 문서 20~30건, 4주 시범 운영</li>
-          <li><b>시범 장비 확보</b> — AI 전용 장비 1대 (그래픽 메모리 32GB·일반 메모리 64GB 이상)</li>
+          <li><b>시범 장비 확보</b> — GPU 메모리 32GB 이상 서버 1대</li>
           <li><b>문서 검토·승인 담당 지정</b> — AI 정리 내용을 원문과 대조·승인</li>
         </ol>
       </div>
