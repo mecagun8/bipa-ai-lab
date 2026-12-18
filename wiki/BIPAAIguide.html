@@ -2148,6 +2148,8 @@
     .hw { display: grid; grid-template-columns: 58px 1fr; gap: 8px; padding: 4px 10px; border-top: 1px solid var(--line); align-items: baseline }
     .hw b { color: var(--navy) } .hw span { color: var(--ink) } .hw em { font-style: normal; font-weight: 700; color: var(--blue); white-space: nowrap }
     .hw.hi { background: #fbfcfe } .hw.hi span, .hw.hi b { color: var(--gray) } .hw.hi em { color: var(--gray) }
+    .hw-lv .hw { grid-template-columns: 52px auto 1fr; gap: 6px } .hw-lv .hw em { white-space: normal; text-align: right }
+    .hw-x { border-top: 1px solid var(--line); padding: 4px 10px; font-size: 11.5px; font-weight: 700; color: var(--red); background: var(--red-light) }
     @media(min-width:881px) { #solution .cards.cols-3 { grid-template-columns: 1fr 1.12fr .88fr } }
     /* 04-4 장비 단계 표 전환 (Motion Prompt #021 Flip) */
     .tg-bar { display: flex; align-items: center; gap: 6px; margin-top: 12px }
@@ -2361,6 +2363,10 @@ section#knowledge-roadmap{padding-top:34px;padding-bottom:34px}
 @media(max-width:1000px){#knowledge-roadmap .kr-map{grid-template-columns:1fr}#knowledge-roadmap .kr-link{flex-direction:row;padding:10px 0}#knowledge-roadmap .kr-link span br{display:none}#knowledge-roadmap .kr-link i{transform:rotate(90deg)}}
 @media(max-width:600px){#knowledge-roadmap .kr-grid{grid-template-columns:1fr}#knowledge-roadmap .kr-s1-badge{margin-left:0}}
 @media(prefers-reduced-motion:reduce){#knowledge-roadmap .kr-start-pill{animation:none}}
+#knowledge-roadmap .kr-env{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:12.5px;line-height:1.5;color:var(--ink);background:#f4f7fb;border:1px dashed #c9d6e8;border-radius:9px;padding:7px 10px;margin:0 0 8px}
+#knowledge-roadmap .kr-env b{flex:none;font-size:11.5px;color:#fff;background:var(--navy);border-radius:5px;padding:1px 7px}
+#knowledge-roadmap .kr-step1 .kr-env{margin:10px 0 0;background:#fff;border-color:#bfe0cc}
+#knowledge-roadmap .kr-step1 .kr-env b{background:var(--green)}
 </style></head>
 <body>
 <script>
@@ -2818,15 +2824,16 @@ section#knowledge-roadmap{padding-top:34px;padding-bottom:34px}
 <div class="card reveal">
 <div class="card-head"><div class="card-num">2</div><h3>무엇이 필요한가요?</h3></div>
 <ul class="list">
-<li><span class="dot"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg></span><span>일반 PC 또는 소형 서버 1대 (Windows·Linux 그대로)</span></li>
+<li><span class="dot"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg></span><span>AI 전용 PC 또는 소형 서버 1대 (일반 업무용 PC와 별도, Windows·Linux 그대로)</span></li>
 <li><span class="dot"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg></span><span>문서 보관과 AI 실행을 한 대에서 처리</span></li>
 <li><span class="dot"><svg fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg></span><span>별도 설치 없이 인터넷 창(브라우저)으로 접속</span></li>
 </ul>
 <div class="hw-lv">
-<div class="hw-h">장비 수준 기준 <small>그래픽카드(<span class="term" data-tip="그래픽 처리 장치. 큰 AI 모델을 빠르게 돌릴 때 쓰는 고가 장비입니다." tabindex="0">GPU</span>) 메모리 합계</small></div>
-<div class="hw"><b>시범</b><span>1~2명 · 최소 32GB</span></div>
-<div class="hw"><b>팀 단위</b><span>5~10명 · 최소 64GB</span></div>
-<div class="hw hi"><b>부서 상시</b><span>64~128GB 이상 · 처음엔 불필요</span></div>
+<div class="hw-h">장비 수준 기준 <small>그래픽 메모리(<span class="term" data-tip="그래픽카드(GPU)에 달린 메모리. AI 모델이 실제로 올라가 돌아가는 곳이라 크기가 가장 중요합니다. 내장 그래픽은 전용 메모리가 거의 없습니다." tabindex="0">GPU</span>) · 일반 메모리(<span class="term" data-tip="CPU에 딸린 일반 메모리(램). 모델을 불러오고 문서를 처리할 때 쓰며, 그래픽 메모리의 2배 정도가 적당합니다." tabindex="0">RAM</span>)</small></div>
+<div class="hw"><b>시범</b><span>1~2명</span><em>GPU 32GB · RAM 64GB 이상</em></div>
+<div class="hw"><b>팀 단위</b><span>5~10명</span><em>GPU 64GB · RAM 128GB 이상</em></div>
+<div class="hw hi"><b>부서 상시</b><span>처음엔 불필요</span><em>GPU 64~128GB · RAM 256GB 이상</em></div>
+<div class="hw-x">일반 업무용 PC(내장 그래픽)로는 운영할 수 없습니다</div>
 </div>
 </div>
 <div class="card reveal" id="start-small">
@@ -3137,22 +3144,22 @@ section#knowledge-roadmap{padding-top:34px;padding-bottom:34px}
 <table class="ex-table tg-a">
 <thead><tr><th>장비 단계</th><th>맡길 업무 종류</th><th>AI에게 맡기는 범위</th><th>업무 예시</th></tr></thead>
 <tbody>
-<tr><td>시범<br/><small>그래픽 메모리 32GB</small></td><td>생성형, 지식검색형</td><td>L1~L2<br/><small>자료를 읽는 데까지</small></td><td>회의록 요약, 공고문·보도자료 초안, 끝난 사업·결과보고서 찾기</td></tr>
-<tr><td>팀 단위<br/><small>64GB</small></td><td>+ 분석·판단지원형, 업무처리형</td><td>L2~L3<br/><small>여러 시스템을 조회하는 데까지</small></td><td>위 업무를 팀 전체가 매일 사용, 원문 검색 상시 운영, 여러 보고서 비교, 서류 분류·형식 점검</td></tr>
-<tr><td>부서 상시<br/><small>64~128GB 이상</small></td><td>+ 에이전트형</td><td>L3~L4<br/><small>승인을 거쳐 실행까지</small></td><td>여러 단계를 잇는 자동 처리, 긴 정책 문서 분석</td></tr>
+<tr><td>시범<br/><small>GPU 32GB · RAM 64GB</small></td><td>생성형, 지식검색형</td><td>L1~L2<br/><small>자료를 읽는 데까지</small></td><td>회의록 요약, 공고문·보도자료 초안, 끝난 사업·결과보고서 찾기</td></tr>
+<tr><td>팀 단위<br/><small>GPU 64GB · RAM 128GB</small></td><td>+ 분석·판단지원형, 업무처리형</td><td>L2~L3<br/><small>여러 시스템을 조회하는 데까지</small></td><td>위 업무를 팀 전체가 매일 사용, 원문 검색 상시 운영, 여러 보고서 비교, 서류 분류·형식 점검</td></tr>
+<tr><td>부서 상시<br/><small>GPU 64~128GB · RAM 256GB 이상</small></td><td>+ 에이전트형</td><td>L3~L4<br/><small>승인을 거쳐 실행까지</small></td><td>여러 단계를 잇는 자동 처리, 긴 정책 문서 분석</td></tr>
 </tbody>
 </table>
 <table class="ex-table tg-b">
 <thead><tr><th>장비 단계</th><th>쓸 수 있는 AI 크기</th><th>한 번에 읽는 분량</th><th>동시에 쓸 수 있는 사람</th><th>10쪽 보고서 요약</th></tr></thead>
 <tbody>
-<tr><td>시범<br/><small>32GB</small></td><td>중간 크기는 여유,<br/>큰 크기는 짧은 문서만</td><td>A4 10~40쪽</td><td>1명씩 차례로</td><td>15초~1분</td></tr>
-<tr><td>팀 단위<br/><small>64GB</small></td><td>큰 크기 여유,<br/>아주 큰 크기는 1~2명만</td><td>A4 40~60쪽</td><td>5~10명 <b class="star">※</b></td><td>15~30초</td></tr>
-<tr><td>부서 상시<br/><small>64~128GB 이상</small></td><td>아주 큰 크기</td><td>A4 60쪽 이상</td><td>약 10명</td><td>15~30초</td></tr>
+<tr><td>시범<br/><small>GPU 32GB · RAM 64GB</small></td><td>중간 크기는 여유,<br/>큰 크기는 짧은 문서만</td><td>A4 10~40쪽</td><td>1명씩 차례로</td><td>15초~1분</td></tr>
+<tr><td>팀 단위<br/><small>GPU 64GB · RAM 128GB</small></td><td>큰 크기 여유,<br/>아주 큰 크기는 1~2명만</td><td>A4 40~60쪽</td><td>5~10명 <b class="star">※</b></td><td>15~30초</td></tr>
+<tr><td>부서 상시<br/><small>GPU 64~128GB · RAM 256GB 이상</small></td><td>아주 큰 크기</td><td>A4 60쪽 이상</td><td>약 10명</td><td>15~30초</td></tr>
 </tbody>
 </table>
 </div>
 <p class="tg-note tg-na">대외 업무(민원·사업 안내 같은 서비스제공형)는 장비 단계와 따로, 공개 자료만 쓰는 외부 연결 환경(C)에서 운영합니다.</p>
-<p class="tg-note tg-nb"><b class="star">※</b> 여러 명이 동시에 쓰려면 지금 쓰는 기본 프로그램 대신 <b>동시 처리용 서버 프로그램</b>으로 바꿔야 합니다. 바꾸지 않으면 장비가 커져도 한 번에 한 명씩 처리합니다.<br/>아래 수치는 설명용 예시이며 특정 모델·하드웨어에서 검증된 성능을 보장하지 않습니다. GPU 메모리 외에도 모델 크기·양자화·입력 길이·동시 처리 방식·메모리 대역폭에 따라 큰 차이가 납니다. 도입 전 실제 장비로 동시 사용자 수, 응답시간, 정확도를 측정해야 합니다.</p>
+<p class="tg-note tg-nb"><b class="star">※</b> 여러 명이 동시에 쓰려면 지금 쓰는 기본 프로그램 대신 <b>동시 처리용 서버 프로그램</b>으로 바꿔야 합니다. 바꾸지 않으면 장비가 커져도 한 번에 한 명씩 처리합니다.<br/>아래 수치는 설명용 예시이며 특정 모델·하드웨어에서 검증된 성능을 보장하지 않습니다. CPU와 GPU가 메모리를 함께 쓰는 통합 메모리형 장비는 그 합계로 판단하되, 외장 그래픽카드보다 응답이 느릴 수 있습니다. GPU 메모리 외에도 모델 크기·양자화·입력 길이·동시 처리 방식·메모리 대역폭에 따라 큰 차이가 납니다. 도입 전 실제 장비로 동시 사용자 수, 응답시간, 정확도를 측정해야 합니다.</p>
 </div>
 </div>
 </section>
@@ -3174,12 +3181,13 @@ section#knowledge-roadmap{padding-top:34px;padding-bottom:34px}
 <div class="kr-use"><span class="kr-tag">03 · 업무 인수인계</span><h4>절차와 노하우 공유</h4><p>업무 매뉴얼, 자주 묻는 질문, 담당자 검토사항을 위키로 정리해 업무 공백을 줄입니다.</p><small>직원이 직접 수정·버전관리</small></div>
 <div class="kr-use"><span class="kr-tag">04 · 성과자료</span><h4>실적과 근거자료 한곳에서 보기</h4><p>성과지표의 정의와 원본 표·보고서 링크를 정리하고, 수치는 검증된 원본에서 확인합니다.</p><small>AI가 계산한 수치로 원본을 대체하지 않음</small></div>
 </div>
+<p class="kr-env"><b>필요 환경</b>일반 업무용 PC·내부 웹서버 · GPU 불필요 · RAM 16GB 이상</p>
 </div>
 <div class="kr-link reveal" aria-hidden="true"><span>같은<br/>지식기반으로<br/>확장</span><i>→</i></div>
 <div class="kr-next">
-<div class="kr-phase kr-b reveal"><span class="kr-no">STEP 2 · 다음 확장 · B 환경</span><h3>온프레미스 AI로 업무 보조</h3><p>위키의 허용된 자료를 AI가 활용해 초안 작성(L1), 내부 자료 조회(L2), 비교·분석·제안(L3)을 지원합니다.</p><strong>AI 검색 연결·자료별 접근권한·정확성 검증 필요</strong></div>
+<div class="kr-phase kr-b reveal"><span class="kr-no">STEP 2 · 다음 확장 · B 환경</span><h3>온프레미스 AI로 업무 보조</h3><p>위키의 허용된 자료를 AI가 활용해 초안 작성(L1), 내부 자료 조회(L2), 비교·분석·제안(L3)을 지원합니다.</p><p class="kr-env"><b>필요 환경</b>AI 전용 장비 · GPU 32GB · RAM 64GB 이상부터 (03 장비 기준)</p><strong>AI 검색 연결·자료별 접근권한·정확성 검증 필요</strong></div>
 <div class="kr-down reveal" aria-hidden="true">↓</div>
-<div class="kr-phase kr-c reveal"><span class="kr-no">STEP 3 · AI Agent 구축 · C 외부 연계</span><h3>AI로 업무 자동화</h3><p>LLM Wiki의 업무 지식과 승인된 외부 서비스를 연결해 정보 확인, 문서 작성, 안내 발송 같은 반복 업무를 AI가 수행합니다. 외부 연계는 공개·허용 자료에 한정하고, 실제 처리는 승인된 권한 범위에서 실행합니다.</p><strong>담당자 승인·이력 기록·중지·복구 수단 필요</strong></div>
+<div class="kr-phase kr-c reveal"><span class="kr-no">STEP 3 · AI Agent 구축 · C 외부 연계</span><h3>AI로 업무 자동화</h3><p>LLM Wiki의 업무 지식과 승인된 외부 서비스를 연결해 정보 확인, 문서 작성, 안내 발송 같은 반복 업무를 AI가 수행합니다. 외부 연계는 공개·허용 자료에 한정하고, 실제 처리는 승인된 권한 범위에서 실행합니다.</p><p class="kr-env"><b>필요 환경</b>내부망과 분리된 외부망 PC 또는 승인된 클라우드 · 내부 GPU 불필요</p><strong>담당자 승인·이력 기록·중지·복구 수단 필요</strong></div>
 <p class="kr-next-note reveal">운영환경과 AI 위임권한은 업무별로 따로 정합니다.</p>
 </div>
 </div>
