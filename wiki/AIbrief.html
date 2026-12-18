@@ -67,6 +67,12 @@
   .tier { width:100%; border-collapse:collapse; font-size:15px }
   .tier th, .tier td { padding:9px 8px; border-bottom:1px solid var(--line); text-align:left } .tier tr:last-child th, .tier tr:last-child td { border-bottom:0 }
   .tier th { color:var(--navy); width:28% } .tier td:last-child { font-weight:700; color:var(--blue) }
+  .gear { list-style:none; display:flex; flex-direction:column; gap:8px; margin-top:4px }
+  .gear li { display:grid; grid-template-columns:52px 1fr; column-gap:12px; align-items:center; padding:10px 14px; border-radius:12px; border:1px solid var(--line); background:#fff }
+  .gear .gs { grid-row:span 2; font-size:12.5px; font-weight:700; color:#fff; border-radius:7px; padding:5px 0; text-align:center }
+  .gear b { font-size:17px; color:var(--navy) } .gear .gd { font-size:13.5px; color:var(--gray) }
+  .gear .g1 { border:2px solid var(--green); background:var(--green-light) } .gear .g1 .gs { background:var(--green) }
+  .gear .g2 .gs { background:var(--blue) } .gear .g3 .gs { background:var(--gray) } .gear .g3 b { color:var(--gray) }
   @media(max-width:1000px){ .flow{ grid-template-columns:1fr } .arr{ transform:rotate(90deg); justify-self:center } }
 
   /* 권한 기준 (가이드 04-3 카드 형식 + 계단 배치) */
@@ -207,12 +213,13 @@
         <p class="note">관련 보고서를 찾아 정리하고 참고 문서를 함께 제시. 최종 확인은 담당자.</p>
       </div>
       <div class="card">
-        <h3 class="ch">소요 장비 <small>서버 1대 · 그래픽카드(GPU) 메모리 합계</small></h3>
-        <table class="tier">
-          <tr><th>시범</th><td>1~2명</td><td>최소 32GB</td></tr>
-          <tr><th>팀 단위</th><td>5~10명</td><td>최소 64GB</td></tr>
-          <tr><th>부서 상시</th><td>부서 전체</td><td>64~128GB 이상 (초기 불필요)</td></tr>
-        </table>
+        <h3 class="ch">소요 장비 <small>기관에 1대 · 직원 PC는 그대로</small></h3>
+        <ol class="gear">
+          <li class="g1"><span class="gs">시작</span><b>고사양 PC 1대</b><span class="gd">외장 그래픽카드 장착 · 1~2명 시범 사용</span></li>
+          <li class="g2"><span class="gs">확대</span><b>워크스테이션급 1대</b><span class="gd">팀 5~10명이 함께 사용</span></li>
+          <li class="g3"><span class="gs">상시</span><b>서버급</b><span class="gd">부서 전체 상시 운영 · 초기에는 불필요</span></li>
+        </ol>
+        <p class="note">AI 장비 1대를 여러 직원이 브라우저로 접속해 함께 사용. 직원 업무용 PC 교체 불필요</p>
       </div>
     </div>
   </div>
@@ -277,7 +284,7 @@
         <h3 class="ch">검토 요청 사항</h3>
         <ol class="gae num">
           <li><b>내부 지식망 시범 착수</b> — 정리된 문서 20~30건, 4주 시범 운영</li>
-          <li><b>시범 장비 확보</b> — GPU 메모리 32GB 이상 서버 1대</li>
+          <li><b>시범 장비 확보</b> — 고사양 PC 1대 (외장 그래픽카드 장착)</li>
           <li><b>문서 검토·승인 담당 지정</b> — AI 정리 내용을 원문과 대조·승인</li>
         </ol>
       </div>
