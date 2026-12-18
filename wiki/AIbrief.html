@@ -142,7 +142,7 @@
       <li><a href="#s1">보고 요지</a></li>
       <li><a href="#s2">추진 배경</a></li>
       <li><a href="#s3">추진 방안</a></li>
-      <li><a href="#s4">권한 기준</a></li>
+      <li><a href="#s4">접근 권한</a></li>
       <li><a href="#s5">단계별 추진</a></li>
       <li><a href="#s6">사례·검토</a></li>
     </ul>
@@ -227,16 +227,16 @@
 
 <section class="screen" id="s4">
   <div class="inner">
-    <span class="eyebrow"><span class="num">03</span>Delegation</span>
-    <h2 class="sec-title">AI 권한 부여 기준 (L1~L4)</h2>
-    <p class="sec-lead">업무별로 AI가 볼 수 있는 정보와 처리할 수 있는 일의 범위를 정합니다.</p>
+    <span class="eyebrow"><span class="num">03</span>Access</span>
+    <h2 class="sec-title">AI 접근 권한 기준 (LV1~LV4)</h2>
+    <p class="sec-lead">AI는 해당 업무 담당자의 권한을 넘지 않으며, 업무에 필요한 자료만 볼 수 있도록 정합니다.</p>
     <div class="stairs" id="stairs">
-      <article class="lvl" style="--c:var(--green);--i:0"><span class="lv">L1</span><h4>업무 보조</h4><p>직원이 준 자료로 초안 작성. 내부 시스템 조회 없음</p><span class="ex">지원사업 공고문 초안</span><span class="human"><b>담당자</b> 검토·확정</span></article>
-      <article class="lvl" style="--c:var(--blue);--i:1"><span class="lv">L2</span><h4>정보 조회</h4><p>허용된 문서·데이터 직접 검색</p><span class="ex">과거 공고·지침·서식 검색</span><span class="human"><b>담당자</b> 출처·최신성 확인</span></article>
-      <article class="lvl" style="--c:var(--purple);--i:2"><span class="lv">L3</span><h4>분석·제안</h4><p>여러 정보를 비교해 대안·근거 제시</p><span class="ex">지원조건 비교·개선안</span><span class="human"><b>담당자</b> 최종 판단·결정</span></article>
-      <article class="lvl" style="--c:var(--teal);--i:3"><span class="lv">L4</span><h4>업무 실행</h4><p>허용된 시스템·절차 안에서 실제 처리</p><span class="ex">승인 후 공고 게시·안내 발송</span><span class="human"><b>담당자</b> 승인·기록 확인·중지</span></article>
+      <article class="lvl" style="--c:var(--green);--i:0"><span class="lv">LV1</span><h4>입력 자료</h4><p>직원이 넣은 자료만 사용. 기관 시스템 접근 없음</p><span class="ex">메모로 공고문 초안 작성</span><span class="human"><b>맞는 업무</b> 생성형</span></article>
+      <article class="lvl" style="--c:var(--blue);--i:1"><span class="lv">LV2</span><h4>공개·공용 자료</h4><p>공고문·규정·지침·매뉴얼 등 전 직원 공용 자료</p><span class="ex">규정·서식 검색, 사업 안내</span><span class="human"><b>맞는 업무</b> 지식검색·서비스제공</span></article>
+      <article class="lvl" style="--c:var(--purple);--i:2"><span class="lv">LV3</span><h4>담당 업무 자료</h4><p>담당자가 볼 수 있는 사업 계획서·결과보고서·실적 원본</p><span class="ex">지난 사업 비교, 실적 분석</span><span class="human"><b>맞는 업무</b> 분석·업무처리</span></article>
+      <article class="lvl" style="--c:var(--teal);--i:3"><span class="lv">LV4</span><h4>민감 자료</h4><p>개인정보·인사·예산 내부 자료. 원칙적으로 제외</p><span class="ex">가림 처리한 신청 서류 확인</span><span class="human"><b>조건</b> 별도 승인·이용 기록</span></article>
     </div>
-    <div class="principle"><span class="pm">원칙</span><p><b>권한은 업무에 필요한 범위만 부여</b><br/>L4가 상위 단계를 뜻하지는 않음. 자료의 민감도는 별도로 판단</p></div>
+    <div class="principle"><span class="pm">원칙</span><p><b>볼 수 있는 범위와 처리 권한은 따로 결정</b><br/>처리 권한은 읽기만 / 등록·발송까지 두 가지. 등록·발송은 LV와 관계없이 담당자 승인 후. LV가 높다고 상위 단계를 뜻하지는 않음</p></div>
   </div>
 </section>
 
@@ -256,7 +256,7 @@
       </div>
       <div class="tri col-b">
         <div class="tri-head">2단계 · 내부 AI 연계</div>
-        <div class="tri-body"><p>지식망의 허용 자료를 활용해 초안 작성(L1), 자료 조회(L2), 비교·분석(L3) 지원</p><p class="need">자료별 접근권한·정확성 검증 체계 필요</p></div>
+        <div class="tri-body"><p>지식망의 허용 자료를 활용해 초안 작성, 자료 조회, 비교·분석 지원 (LV1~LV3)</p><p class="need">자료별 접근권한·정확성 검증 체계 필요</p></div>
       </div>
       <div class="tri col-c">
         <div class="tri-head">3단계 · 외부 서비스 연계</div>
